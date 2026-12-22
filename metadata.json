@@ -1,0 +1,8 @@
+{
+  "name": "ORA GAMING MARKETPLACE",
+  "description": "Pakistan's authorized digital gaming marketplace for PUBG UC gift cards, vouchers, authorized popularity items, gaming gift cards, and esports accessories in PKR.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+/* Light is the default; .dark on <html> swaps the same tokens. */
+:root {
+  --bg: #f5f6f7;
+  --surface: #ffffff;
+  --surface-2: #eaedf0;
+  --line: #d8dce2;
+  --ink: #14171c;
+  --muted: #545d6b;
+  --accent: #b93227;
+  --accent-strong: #95251c;
+  --ok: #12703c;
+  --warn: #875600;
+  --bad: #b42318;
+  color-scheme: light;
+}
+
+:root.dark {
+  --bg: #0b0d12;
+  --surface: #151922;
+  --surface-2: #1f2430;
+  --line: #2c3341;
+  --ink: #eef0f3;
+  --muted: #a4adba;
+  --accent: #ea6a5e;
+  --accent-strong: #f2877d;
+  --ok: #5cc98a;
+  --warn: #e0ad4c;
+  --bad: #f4867c;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Barlow", ui-sans-serif, sans-serif;
+  /* Prices and IDs use the body face with tabular figures. */
+  --font-mono: "Barlow", ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-on-accent: var(--bg);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-stage: #101319;
+}
+
+@layer base {
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: #ff8a3d;
+    color: #14171c;
+  }
+
+  html {
+    scrollbar-color: var(--line) var(--bg);
+  }
+
+  input[type='number'],
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto max-w-6xl px-4 sm:px-6;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border border-transparent px-4 py-2.5 text-sm font-semibold transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply bg-accent text-on-accent hover:bg-accent-strong;
+  }
+  .btn-quiet {
+    @apply border-line bg-surface text-ink hover:border-ink;
+  }
+  .h-section {
+    @apply text-4xl font-bold leading-none sm:text-6xl;
+  }
+  /* The sunset in the hero art is the one gradient used across the site. */
+  .bg-sunset {
+    background-image: linear-gradient(100deg, #ffc043, #ff6a3d);
+  }
+  .text-sunset {
+    background-image: linear-gradient(100deg, #ffc043, #ff6a3d);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    /* Italic letters overhang their box; give the gradient room to paint them. */
+    padding-right: 0.1em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .btn-sunset {
+    background-image: linear-gradient(100deg, #ffc043, #ff6a3d);
+    color: #1c0d05;
+  }
+  .story-title {
+    @apply text-4xl font-bold uppercase italic leading-[0.95] sm:text-6xl;
+  }
+  /* Clipped corners, like a game's HUD panels. */
+  .cut {
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  }
+  /* Air drop crate */
+  .crate-stage {
+    --s: 7rem;
+    perspective: 900px;
+  }
+  @media (min-width: 40rem) {
+    .crate-stage {
+      --s: 13rem;
+    }
+  }
+  .crate-face {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0.45rem solid #5c1a14;
+    background:
+      linear-gradient(#5c1a14, #5c1a14) center / 0.5rem 100% no-repeat,
+      repeating-linear-gradient(90deg, #b93227 0 1.4rem, #a12a20 1.4rem 1.6rem);
+    box-shadow: inset 0 0 2rem rgb(0 0 0 / 0.45);
+  }
+  .crate-stencil {
+    background: #5c1a14;
+    color: #ffd9a0;
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1;
+    padding: 0.35rem 0.8rem;
+  }
+  .crate-lid {
+    border: 0.45rem solid #163a8f;
+    background: repeating-linear-gradient(45deg, #2456c9 0 1.2rem, #1f4db8 1.2rem 2.4rem);
+  }
+  .budget-range {
+    appearance: none;
+    height: 0.75rem;
+    cursor: pointer;
+    background: linear-gradient(90deg, #ffc043, #ff6a3d) 0 / var(--fill) 100% no-repeat var(--surface-2);
+  }
+  .budget-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.5rem;
+    height: 2.25rem;
+    border: 3px solid #ff6a3d;
+    background: #fff;
+  }
+  .budget-range::-moz-range-thumb {
+    width: 1.25rem;
+    height: 2rem;
+    border: 3px solid #ff6a3d;
+    border-radius: 0;
+    background: #fff;
+  }
+  .fade-img {
+    opacity: 0;
+    transition-property: opacity, transform, scale;
+    transition-duration: 0.5s;
+  }
+  .fade-img[data-loaded='true'] {
+    opacity: 1;
+  }
+  .btn:active:not(:disabled) {
+    translate: 0 1px;
+  }
+  .row-hover {
+    transition: background-color 0.2s, box-shadow 0.2s;
+  }
+  .row-hover:hover {
+    background-color: var(--surface-2);
+    box-shadow: inset 4px 0 0 var(--accent);
+  }
+  .lift {
+    transition: translate 0.3s, box-shadow 0.3s, border-color 0.3s;
+  }
+  .lift:hover {
+    translate: 0 -6px;
+    border-color: var(--accent);
+    box-shadow: 0 18px 30px -18px rgb(0 0 0 / 0.45);
+  }
+  .marquee-track {
+    animation: marquee 45s linear infinite;
+  }
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
